@@ -1,0 +1,61 @@
+name: Junior IOT CAD V0.1 – build and validation
+on:
+  push:
+    branches: [junior-iot-v0.1]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: junior-iot-v01-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: CAD, project, export and brand regression tests
+        run: npm test -- tests/unit/brandLogo.test.ts tests/unit/ag34BBooleans.test.ts tests/unit/ag37-E-export.test.ts tests/unit/audit-gp19-09-stl.test.ts tests/unit/audit-gp15-lyl-validation.test.ts
+      - name: Geometry kernel and project end-to-end tests
+        run: npm run test:e2e -- tests/e2e/cadCheckedHoleCut.e2e.ts tests/e2e/meshExportFile.e2e.ts tests/e2e/historyViewGoTo.e2e.ts
+  browser-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SOURCE_CODE_URL: https://github.com/JuniorIOT-NL/junior-iot-cad
+      NEXT_PUBLIC_JUNIOR_SOURCE_URL: https://github.com/JuniorIOT-NL/junior-iot-cad/tree/${{ github.sha }}
+      NEXT_PUBLIC_SUPPORT_HINT: "off"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build original Layerling static export
+        run: npm run export
+      - name: Verify static assets and source link
+        run: |
+          npm run verify:static-worker-assets
+          test -s apps/web/.next-export/index.html
+          test -s apps/web/.next-export/sw.js
+          test -s apps/web/.next-export/manifold.wasm
+          test -s apps/web/.next-export/assets/junior-iot/Junior-IOT-vierkant-760x760.png
+          grep -q 'Junior IOT CAD' apps/web/.next-export/index.html
+          grep -q "$NEXT_PUBLIC_JUNIOR_SOURCE_URL" apps/web/.next-export/index.html
+          node scripts/junior-iot-license-inventory.mjs
+      - name: Keep build for this exact commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: junior-iot-cad-v0.1-${{ github.sha }}
+          path: apps/web/.next-export/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

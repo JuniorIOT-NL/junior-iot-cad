@@ -1,3 +1,15 @@
+# Junior IOT CAD
+
+<img src="apps/web/public/assets/junior-iot/Junior-IOT-vierkant-760x760.png" alt="Junior IOT" width="100">
+
+Onafhankelijke open-source onderwijsfork van [Layerling](https://github.com/henmedia/layerling), dat is gebaseerd op SketchForge-3D. V0.1 is in technische validatie. De oorspronkelijke 3D-kern is behouden; de volledige Junior IOT-interface volgt in V0.2. Zie [versiedocumentatie](docs/junior-iot/V0.1.md) en [licenties](LICENSE).
+
+De software blijft AGPL-3.0-only. Copyright (C) 2026 Layerling contributors en SketchForge contributors. Het Junior IOT-logo is een afzonderlijk merkasset; de softwarelicentie geeft geen recht op gebruik van de merken.
+
+Hieronder staat de oorspronkelijke Layerling-documentatie ter referentie. Links naar layerling.com verwijzen naar het upstream-project, **niet** naar Junior IOT CAD.
+
+---
+
 <div align="center">
   <table>
     <tr>

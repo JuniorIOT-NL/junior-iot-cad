@@ -10,31 +10,22 @@ import {
 } from "@/lib/brandLogo";
 
 describe("brandLogo", () => {
-  it("switches to the separate December logo for the entire month of December", () => {
-    expect(isDecember(new Date(2026, 10, 30, 23, 59, 59))).toBe(false);
-    expect(isDecember(new Date(2026, 11, 1, 0, 0, 0))).toBe(true);
-    expect(isDecember(new Date(2026, 11, 24, 12, 0, 0))).toBe(true);
-    expect(isDecember(new Date(2026, 11, 31, 23, 59, 59))).toBe(true);
-    expect(isDecember(new Date(2027, 0, 1, 0, 0, 0))).toBe(false);
-
-    expect(getBrandLogoSrc(new Date(2026, 10, 30))).toBe(BRAND_LOGO_DEFAULT);
-    expect(getBrandLogoSrc(new Date(2026, 11, 1))).toBe(BRAND_LOGO_XMAS);
-    expect(getBrandLogoSrc(new Date(2026, 11, 31))).toBe(BRAND_LOGO_XMAS);
-    expect(getBrandLogoSrc(new Date(2027, 0, 1))).toBe(BRAND_LOGO_DEFAULT);
+  it("keeps the original Junior IOT logo in every season", () => {
+    expect(isDecember(new Date(2026, 11, 1))).toBe(true);
+    for (const month of [0, 5, 10, 11]) {
+      expect(getBrandLogoSrc(new Date(2026, month, 20))).toBe(BRAND_LOGO_DEFAULT);
+    }
+    expect(BRAND_LOGO_XMAS).toBe(BRAND_LOGO_DEFAULT);
+    expect(BRAND_LOGO_FAVICON_BOOT_SCRIPT).toBe("");
   });
 
-  it("uses two distinct public SVG assets that both exist on disk", () => {
-    expect(BRAND_LOGO_XMAS).not.toBe(BRAND_LOGO_DEFAULT);
-    expect(BRAND_LOGO_FAVICON_BOOT_SCRIPT).toContain(BRAND_LOGO_XMAS);
-
-    const publicDir = path.resolve(process.cwd(), "apps/web/public");
-    for (const assetUrl of [BRAND_LOGO_DEFAULT, BRAND_LOGO_XMAS]) {
-      const filePath = path.join(publicDir, assetUrl.replace(/^\//, ""));
-      expect(fs.existsSync(filePath), `${filePath} should exist`).toBe(true);
-      const svg = fs.readFileSync(filePath, "utf8");
-      expect(svg).toContain("<svg");
-      expect(svg).toContain('viewBox="0 0 64 64"');
-    }
+  it("ships the original Junior IOT PNG", () => {
+    const filePath = path.resolve(process.cwd(), "apps/web/public", BRAND_LOGO_DEFAULT.replace(/^\//, ""));
+    expect(fs.existsSync(filePath)).toBe(true);
+    const png = fs.readFileSync(filePath);
+    expect(png.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+    expect(png.readUInt32BE(16)).toBe(760);
+    expect(png.readUInt32BE(20)).toBe(760);
   });
 
   it("ships the downloadable brand kit assets and logos.html page", () => {

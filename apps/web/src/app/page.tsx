@@ -6413,10 +6413,10 @@ function Dashboard({
   return (
     <main className="dashboard-shell">
       <header className="dashboard-topbar">
-        <a className="dashboard-brand" href="./" aria-label={t("brand.home")}>
+        <a className="dashboard-brand" href="./" aria-label="Junior IOT CAD">
           <img src={brandLogoSrc} alt="" />
           <span className="dashboard-brand-text">
-            <span className="dashboard-brand-name">layerling<span className="brand-tld">.com</span></span>
+            <span className="dashboard-brand-name">Junior IOT CAD</span>
             <span className="dashboard-tagline">{t("brand.tagline")}</span>
           </span>
         </a>
@@ -7954,7 +7954,7 @@ function StaticIntro() {
     // half sits in <noscript>: crawlers and link previews without JavaScript read it as text, a
     // browser never draws it and Chrome's guess no longer sees it.
     <main className="visually-hidden notranslate" translate="no">
-      <h1>layerling - Free 3D CAD for 3D printing in your browser</h1>
+      <h1>Junior IOT CAD – 3D CAD voor onderwijs en 3D-printen</h1>
       <section lang="en">
         <h2>{translate("en", "welcome.teaserTitle")}</h2>
         <WelcomeGuideBody tr={(key) => translate("en", key)} />
