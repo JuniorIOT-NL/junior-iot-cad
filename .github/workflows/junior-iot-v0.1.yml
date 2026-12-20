@@ -32,6 +32,7 @@ jobs:
       NEXT_PUBLIC_JUNIOR_SOURCE_URL: https://github.com/JuniorIOT-NL/junior-iot-cad/tree/${{ github.sha }}
       NEXT_PUBLIC_SUPPORT_HINT: "off"
       NEXT_TELEMETRY_DISABLED: "1"
+      LAYERLING_TYPES_CHECKED: "1"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -44,12 +45,13 @@ jobs:
       - name: Verify static assets and source link
         run: |
           npm run verify:static-worker-assets
-          test -s apps/web/.next-export/index.html
-          test -s apps/web/.next-export/sw.js
-          test -s apps/web/.next-export/manifold.wasm
-          test -s apps/web/.next-export/assets/junior-iot/Junior-IOT-vierkant-760x760.png
-          grep -q 'Junior IOT CAD' apps/web/.next-export/index.html
-          grep -q "$NEXT_PUBLIC_JUNIOR_SOURCE_URL" apps/web/.next-export/index.html
+          for asset in index.html sw.js manifold.wasm assets/junior-iot/Junior-IOT-vierkant-760x760.png; do
+            test -s "apps/web/.next-export/$asset" || { echo "::error::Missing $asset"; exit 1; }
+            echo "OK: $asset"
+          done
+          grep -Fq 'Junior IOT CAD' apps/web/.next-export/index.html || { echo "::error::Missing application identity"; exit 1; }
+          grep -Fq "$NEXT_PUBLIC_JUNIOR_SOURCE_URL" apps/web/.next-export/index.html || { echo "::error::Missing exact source metadata"; exit 1; }
+          echo "OK: Junior IOT name and matching source commit"
           node scripts/junior-iot-license-inventory.mjs
       - name: Keep build for this exact commit
         uses: actions/upload-artifact@v4
@@ -58,4 +60,43 @@ jobs:
           path: apps/web/.next-export/
           include-hidden-files: true
           if-no-files-found: error
+          retention-days: 30
+  browser-smoke:
+    needs: [browser-export, source-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: junior-iot-cad-v0.1-${{ github.sha }}
+          path: browser-export/
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/junior-browser" --no-save --ignore-scripts playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            echo "JUNIOR_BROWSER_EXECUTABLE=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            node "$RUNNER_TEMP/junior-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          fi
+      - name: Test real application in headless Chromium
+        env:
+          JUNIOR_PLAYWRIGHT_PATH: ${{ runner.temp }}/junior-browser/node_modules/playwright/index.mjs
+          JUNIOR_EXPECTED_SOURCE: https://github.com/JuniorIOT-NL/junior-iot-cad/tree/${{ github.sha }}
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory browser-export/ > /tmp/junior-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8080/ -o /dev/null && break; sleep 1; done
+          node scripts/junior-iot-browser-smoke.mjs
+      - name: Browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junior-iot-cad-browser-evidence-${{ github.sha }}
+          path: junior-browser-evidence/
+          if-no-files-found: warn
           retention-days: 30

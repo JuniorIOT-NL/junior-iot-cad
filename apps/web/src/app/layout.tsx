@@ -67,6 +67,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   applicationName: NAME,
+  other: { "junior-iot-source": process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() || "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.1" },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [{ url: "/assets/junior-iot/Junior-IOT-vierkant-760x760.png", type: "image/png", sizes: "760x760" }],
