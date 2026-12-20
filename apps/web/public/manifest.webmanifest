@@ -1,51 +1,49 @@
 {
   "id": "/",
-  "name": "layerling - Easy 3D CAD for 3D printing",
-  "short_name": "layerling",
-  "description": "Easy 3D CAD for 3D printing, right in your browser",
-  "lang": "en",
+  "name": "Junior IOT CAD – 3D-ontwerpen voor iedereen",
+  "short_name": "Junior IOT CAD",
+  "description": "Educatieve 3D-CAD gebaseerd op Layerling, zonder account.",
+  "lang": "nl",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "launch_handler": { "client_mode": ["navigate-existing", "auto"] },
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "file_handlers": [
     {
       "action": "./",
       "accept": {
-        "application/vnd.layerling.project+zip": [".lyl"],
-        "model/stl": [".stl"],
-        "model/3mf": [".3mf"]
+        "application/vnd.layerling.project+zip": [
+          ".lyl"
+        ],
+        "model/stl": [
+          ".stl"
+        ],
+        "model/3mf": [
+          ".3mf"
+        ]
       }
     }
   ],
   "orientation": "any",
-  "background_color": "#fafafa",
-  "theme_color": "#fafaf9",
-  "categories": ["graphics", "productivity", "utilities"],
+  "background_color": "#FFFFFF",
+  "theme_color": "#FEC41D",
+  "categories": [
+    "graphics",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
-      "src": "assets/layerling/layerling-icon-192.png",
-      "sizes": "192x192",
+      "src": "assets/junior-iot/Junior-IOT-vierkant-760x760.png",
+      "sizes": "760x760",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "assets/layerling/layerling-icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "assets/layerling/layerling-icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "assets/layerling/layerling-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
     }
   ]
 }

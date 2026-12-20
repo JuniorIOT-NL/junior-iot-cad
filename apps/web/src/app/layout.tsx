@@ -37,9 +37,9 @@ import { STORAGE_STAND_IN_SCRIPT } from "@/lib/storageStandIn";
 import { TOOLBAR_SIZE_BOOT_SCRIPT } from "@/lib/toolbarSize";
 import { VIEW_CUBE_POSITION_BOOT_SCRIPT } from "@/lib/viewCubePosition";
 
-const NAME = "layerling";
-const TITLE = "layerling - Free 3D CAD for 3D printing in your browser";
-const DESCRIPTION = "Free 3D CAD in your browser, no account, easy for people coming from Tinkercad: fillets, chamfers, hollowing and threads. Export to STL, 3MF and STEP.";
+const NAME = "Junior IOT CAD";
+const TITLE = "Junior IOT CAD V0.1 – 3D-ontwerpen voor iedereen";
+const DESCRIPTION = "Educatieve 3D-CAD zonder account. Gebaseerd op Layerling en SketchForge-3D, met STL-export voor 3D-printen.";
 
 // Tells search engines what layerling is: a free web application, not an
 // article about one.
@@ -47,17 +47,14 @@ const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: NAME,
-  url: "https://layerling.com/",
   description: DESCRIPTION,
   applicationCategory: "DesignApplication",
   operatingSystem: "Any (web browser)",
   inLanguage: [...LANGUAGES],
   isAccessibleForFree: true,
   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-  image: "https://layerling.com/assets/layerling/layerling-social.png",
-  sameAs: ["https://github.com/henmedia/layerling"],
+  sameAs: ["https://github.com/JuniorIOT-NL/junior-iot-cad"],
 };
-const SOCIAL_CARD = "/assets/layerling/layerling-social.png";
 
 // Chrome and Edge announce "this can be installed" once, often before React is
 // running. The event is kept for the start page's install button
@@ -67,37 +64,26 @@ const INSTALL_PROMPT_SCRIPT = `window.addEventListener("beforeinstallprompt",fun
 export const metadata: Metadata = {
   // Damit die Bilder fuer Linkvorschauen als volle Adresse im Kopf stehen -
   // relative Angaben liest kein Forum und kein Messenger aus.
-  metadataBase: new URL("https://layerling.com"),
-  alternates: { canonical: "/" },
   title: TITLE,
   description: DESCRIPTION,
   applicationName: NAME,
+  other: { "junior-iot-source": process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() || "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.1" },
   manifest: "/manifest.webmanifest",
   icons: {
-    // Das SVG ist das eigentliche Symbol; die .ico steht daneben fuer alles,
-    // was stur /favicon.ico abholt, statt in den Kopf zu sehen.
-    icon: [
-      { url: "/assets/layerling/layerling-logo.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "48x48" },
-    ],
-    // iOS nimmt hier ausschliesslich PNG. Stand da ein SVG, legte
-    // "Zum Home-Bildschirm" einen Schnappschuss der Seite ab statt des Symbols.
-    apple: { url: "/assets/layerling/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    icon: [{ url: "/assets/junior-iot/Junior-IOT-vierkant-760x760.png", type: "image/png", sizes: "760x760" }],
+    apple: { url: "/assets/junior-iot/Junior-IOT-vierkant-760x760.png", type: "image/png" },
   },
   openGraph: {
     type: "website",
     siteName: NAME,
     title: TITLE,
     description: DESCRIPTION,
-    url: "/",
-    locale: "en",
-    images: [{ url: SOCIAL_CARD, width: 1280, height: 640, type: "image/png", alt: TITLE }],
+    locale: "nl_NL",
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [SOCIAL_CARD],
   },
 };
 
@@ -105,7 +91,7 @@ export const viewport: Viewport = {
   // Faerbt die Leiste des Browsers und, wenn layerling als App laeuft, deren
   // Titelzeile. Die Werte sind die der Werkzeugleiste, hell wie dunkel.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
+    { media: "(prefers-color-scheme: light)", color: "#FEC41D" },
     { media: "(prefers-color-scheme: dark)", color: "#2b2116" },
   ],
 };

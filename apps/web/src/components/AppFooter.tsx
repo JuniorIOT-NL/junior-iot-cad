@@ -17,6 +17,11 @@ import { supportCardEnabled, supportLink, type SupportSettings } from "@/lib/sup
 
 export { SOURCE_CODE_URL };
 
+// The exact corresponding source is supplied by the release build. Do not hide
+// this link in simple mode: AGPL section 13 applies to all network users.
+const JUNIOR_SOURCE_URL = process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() ||
+  "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.1";
+
 /** Der Verweis in der Fußzeile zeigt auf die Anleitung in der gewählten Sprache. */
 function readmeUrl(language: Language) {
   return `${SOURCE_CODE_URL.replace(/\/+$/, "")}/blob/main/${LANGUAGE_INFO[language].readme}`;
@@ -131,7 +136,12 @@ export function AppFooter({
   }, []);
 
   // The footer is all links out of the program: the project, the forum, the release notes, the support page (#695).
-  if (simpleMode) return null;
+  if (simpleMode) return (
+    <footer className={variant === "editor" ? "dashboard-legal editor-legal" : "dashboard-legal"}>
+      <span>Junior IOT CAD V0.1 · Layerling / SketchForge-3D</span>
+      <a href={JUNIOR_SOURCE_URL} target="_blank" rel="noreferrer">Broncode (AGPL-3.0)</a>
+    </footer>
+  );
 
   return (
     <>
@@ -223,6 +233,8 @@ export function AppFooter({
       </div>
       <div className="dashboard-legal-group">
         {joinWithDots([
+          <span key="junior-version">Junior IOT CAD V0.1</span>,
+          <a href={JUNIOR_SOURCE_URL} target="_blank" rel="noreferrer" key="junior-source">Broncode (AGPL-3.0)</a>,
           <a href={readmeUrl(language)} target="_blank" rel="noreferrer" key="readme" title={t("dashboard.projectOnGitHub")}>
             GitHub
           </a>,
@@ -265,9 +277,7 @@ export function AppFooter({
             ...legalLinks(language).map((link) => (
               <a key={link.href} href={link.href}>{link.label}</a>
             )),
-            <a key="logos" href={`/logos.html?lang=${encodeURIComponent(language)}`}>
-              Logos
-            </a>,
+            <span key="junior-credit">Onafhankelijke fork van Layerling / SketchForge-3D</span>,
             <span key="trademark">{t("footer.trademark")}</span>,
           ])}
         </p>
