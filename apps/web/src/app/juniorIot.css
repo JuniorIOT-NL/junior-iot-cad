@@ -263,3 +263,35 @@ html[data-junior-iot][data-simple-mode="on"]:not([data-toolbar-size], [data-simp
   html[data-junior-iot][data-theme] .dashboard-action-tile { min-height:66px; padding:10px; }
   html[data-junior-iot] .junior-footer-credit { max-width:52vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 }
+
+/* Readable group titles retain yellow/blue group borders, and focus mode retains the school identity. */
+html[data-junior-iot][data-theme] .toolbar-section-label {
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  text-shadow: none;
+}
+html[data-junior-iot][data-theme] .focus-mode-bar {
+  border-top: 3px solid var(--junior-yellow);
+  align-items: center;
+  font-family: var(--font-ui);
+  max-width: calc(100% - 12px);
+}
+html[data-junior-iot] .junior-focus-brand {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding-right:5px;
+  white-space:nowrap;
+  font-size:11px;
+  font-weight:700;
+}
+html[data-junior-iot] .junior-focus-brand img { width:25px; height:25px; object-fit:contain; }
+html[data-junior-iot] .junior-focus-source { font-size:10px; font-weight:600; color:var(--junior-focus); white-space:nowrap; padding: 0 4px; }
+@media (max-width: 1000px) {
+  html[data-junior-iot] .junior-focus-brand span { display:none; }
+}
+@media (max-width: 760px) {
+  html[data-junior-iot][data-theme] .focus-mode-bar { overflow-x:auto; }
+  html[data-junior-iot] .focus-mode-bar > * { flex-shrink:0; }
+}

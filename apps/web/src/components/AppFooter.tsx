@@ -18,7 +18,7 @@ export { SOURCE_CODE_URL };
 
 // The exact corresponding source is supplied by the release build. Do not hide
 // this link in simple mode: AGPL section 13 applies to all network users.
-const JUNIOR_SOURCE_URL = process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() ||
+export const JUNIOR_SOURCE_URL = process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() ||
   "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.2";
 
 /** Der Verweis in der Fußzeile zeigt auf die Anleitung in der gewählten Sprache. */

@@ -8,7 +8,7 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"],
 });
 await mkdir("junior-browser-evidence", { recursive: true });
-const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, locale: "nl-NL" });
+const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, screen: { width: 1600, height: 900 }, locale: "nl-NL" });
 const errors = [];
 page.on("pageerror", error => errors.push(String(error)));
 const sourceUrl = process.env.JUNIOR_EXPECTED_SOURCE;
@@ -35,6 +35,14 @@ try {
   await page.locator(".toolbar-brand-name").waitFor({ state:"visible" });
   assert.equal(await page.locator(".toolbar-brand-name").innerText(), "Junior IOT CAD");
   await page.screenshot({path:"junior-browser-evidence/editor-basic-1366.png"});
+  // Exercise the real focus-mode toolbar, including the controls that are otherwise hidden at full screen.
+  await page.locator('.toolbar-focus-mode:visible').click();
+  await page.locator('.focus-mode-bar .junior-focus-brand').waitFor({state:"visible"});
+  await page.locator('.focus-mode-bar .junior-mode-select').waitFor({state:"visible"});
+  await page.locator('.focus-mode-bar a[href="' + sourceUrl + '"]').waitFor({state:"visible"});
+  await page.screenshot({path:"junior-browser-evidence/editor-focus-1366.png"});
+  await page.locator(".focus-mode-leave").click();
+  await page.locator(".toolbar-brand-name").waitFor({state:"visible"});
   const shapeTrigger = page.locator(".shape-menu-trigger:visible").first();
   await shapeTrigger.click();
   const box = page.locator('button.shape-menu-item[data-favorite-id="shape-box"]').first();
@@ -49,7 +57,7 @@ try {
   await page.waitForFunction(() => {
     const el = document.querySelector('[data-layerling-tool="undo"]');
     return el && el.getAttribute("aria-disabled") !== "true";
-  }, {timeout:30000});
+  }, undefined, {timeout:30000});
   await page.screenshot({path:"junior-browser-evidence/editor-block-1366.png"});
   const editorMode = page.locator(".secondary-toolbar .junior-mode-select").first();
   await editorMode.selectOption("free");

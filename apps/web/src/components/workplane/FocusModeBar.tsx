@@ -2,6 +2,10 @@
 
 import { GripVertical, Minimize2, Search } from "lucide-react";
 import { useLayoutEffect, type ReactNode } from "react";
+import { JuniorModeSelect } from "@/components/ThemeSwitch";
+import { JUNIOR_SOURCE_URL } from "@/components/AppFooter";
+import { useBrandLogoSrc } from "@/lib/useBrandLogoSrc";
+import { useLanguage } from "@/lib/useLanguage";
 import { GuideHelpLink } from "@/components/GuideHelpLink";
 import { comboLabel } from "@/lib/keyNames";
 import { t } from "@/lib/i18n";
@@ -48,6 +52,8 @@ export function FocusModeBar({
   /** The design's name, editable as in the title row. */
   nameField?: ReactNode;
 }) {
+  const logo = useBrandLogoSrc();
+  const dutch = useLanguage() === "nl";
   const move = useMovablePanel<HTMLDivElement>("layerling.editor.focusBarPosition", FOCUS_BAR_PANEL);
   const { moved, panelRef } = move;
   // In a narrow window (a 9:16 one for a video) the bar in the middle lay over the title bars of the panels at the right
@@ -83,6 +89,10 @@ export function FocusModeBar({
       <span className="focus-mode-bar-grip movable" title={t("panel.moveHint")} aria-hidden="true" {...move.handleProps}>
         <GripVertical size={16} />
       </span>
+      <div className="junior-focus-brand" title="Junior IOT CAD V0.2">
+        <img src={logo} alt="" />
+        <span>Junior IOT CAD</span>
+      </div>
       {onHome ? (
         <button
           className="action-icon-button editor-home-control"
@@ -117,6 +127,7 @@ export function FocusModeBar({
         </button>
       </div>
       {nameField}
+      <JuniorModeSelect />
       {showSearch ? (
         <button className="action-icon-button" type="button" aria-label={t("palette.open")} title={t("palette.open")} aria-haspopup="dialog" onClick={onSearch}>
           <Search className="toolbar-search-icon" aria-hidden="true" />
@@ -126,6 +137,7 @@ export function FocusModeBar({
         <ToolbarSettingsIcon />
       </button>
       <GuideHelpLink section="focusMode" iconSize={17} />
+      <a className="junior-focus-source" href={JUNIOR_SOURCE_URL} target="_blank" rel="noreferrer" title={dutch ? "Broncode (AGPL-3.0)" : "Source code (AGPL-3.0)"}>{dutch ? "Broncode" : "Source"}</a>
       <button
         className="action-icon-button focus-mode-leave"
         type="button"

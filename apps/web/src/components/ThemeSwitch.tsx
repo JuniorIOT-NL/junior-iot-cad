@@ -28,11 +28,19 @@ const THEME_SHORT_KEYS: Record<AppThemePreference, MessageKey> = {
   graphite: "theme.short.graphite",
 };
 
+export function JuniorModeSelect() {
+  const simpleMode = useSimpleMode();
+  const dutch = useLanguage() === "nl";
+  return isSimpleModeFixed() ? null : (
+    <select className="junior-mode-select" aria-label={dutch ? "Ontwerpmodus" : "Design mode"} title={dutch ? "Kies basisgereedschap of vrij ontwerpen" : "Choose basic tools or free design"} value={simpleMode ? "basic" : "free"} onChange={(event) => setSimpleMode(event.currentTarget.value === "basic")}>
+      <option value="basic">{dutch ? "Basis" : "Basic"}</option>
+      <option value="free">{dutch ? "Vrij ontwerpen" : "Free design"}</option>
+    </select>
+  );
+}
+
 export function ThemeSwitch() {
   const theme = useAppTheme();
-  const simpleMode = useSimpleMode();
-  const language = useLanguage();
-  const dutch = language === "nl";
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -66,12 +74,7 @@ export function ThemeSwitch() {
 
   return (
     <>
-      {!isSimpleModeFixed() ? (
-        <select className="junior-mode-select" aria-label={dutch ? "Ontwerpmodus" : "Design mode"} title={dutch ? "Kies basisgereedschap of vrij ontwerpen" : "Choose basic tools or free design"} value={simpleMode ? "basic" : "free"} onChange={(event) => setSimpleMode(event.currentTarget.value === "basic")}>
-          <option value="basic">{dutch ? "Basis" : "Basic"}</option>
-          <option value="free">{dutch ? "Vrij ontwerpen" : "Free design"}</option>
-        </select>
-      ) : null}
+      <JuniorModeSelect />
     <div className="theme-switch" ref={containerRef} onKeyDown={(event) => { if (isOpen) moveMenuFocus(menuRef.current, event); }}>
       <button
         ref={buttonRef}
