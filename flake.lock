@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "cadSource": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797886022,
+        "narHash": "sha256-qPAJLP+zQ5Pfft7Nwl002/xDBUAcp7Nmo4gfiM3Xuqs=",
+        "owner": "JuniorIOT-NL",
+        "repo": "junior-iot-cad",
+        "rev": "0c8428f7e4e3bfd94e474d63cdb2deaeff4060cc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JuniorIOT-NL",
+        "repo": "junior-iot-cad",
+        "rev": "0c8428f7e4e3bfd94e474d63cdb2deaeff4060cc",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797808816,
@@ -18,6 +35,7 @@
     },
     "root": {
       "inputs": {
+        "cadSource": "cadSource",
         "nixpkgs": "nixpkgs"
       }
     }

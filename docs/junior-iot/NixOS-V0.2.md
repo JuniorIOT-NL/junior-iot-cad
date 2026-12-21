@@ -67,3 +67,14 @@ De module bindt nginx uitsluitend aan 127.0.0.1:8090; geen externe listener of f
 - [ ] Meet opslag en prestaties. Pas na geslaagde pilot naar meer laptops.
 
 De automatische package-, module-, HTTP- en browsertest worden vastgelegd in de GitHub Actions-run `Junior IOT CAD V0.2 – NixOS test`. De praktijkacceptatie op LENOVO-021 en volledige afhankelijkheidslicentiecontrole blijven apart open. Een bestaand V0.1-profiel gebruik je pas na export van belangrijke ontwerpen als .lyl-bestanden. Na een geslaagde pilot kan een centrale bouwserver de output publiceren naar een ondertekende binary cache; de laptops downloaden dan de Nix-storeoutput zonder lokaal npm te bouwen.
+
+## 4. Vastgelegd bouwresultaat (21 december 2026)
+
+[GitHub Actions-run 50898030730](https://github.com/JuniorIOT-NL/junior-iot-cad/actions/runs/50898030730): **geslaagd**. Deze run genereerde het volledige `flake.lock` dat daarna ongewijzigd in Git is vastgelegd. De CAD-bron, module en package-definitie zijn voor de vergrendelde revisie niet meer gewijzigd.
+
+- Nixpkgs: `1fbe61b5b2777efca71359c92e61e1a638760997`.
+- CAD-bron NAR-hash: `sha256-qPAJLP+zQ5Pfft7Nwl002/xDBUAcp7Nmo4gfiM3Xuqs=`.
+- Package: `junior-iot-cad-0.2`, bouwoutput `/nix/store/jjg6il8s8axx5q9ggdgbwjw2y9xg40k7-junior-iot-cad-0.2` op de CI-runner (niet reeds beschikbaar in een publieke cache).
+- Flake-evaluatie, NixOS-module-asserties, originele webexport, assets, licenties, HTTP en WASM MIME-type: geslaagd.
+- Echte headless Chromium-browsertest: Montserrat, gele hoofdknop, basismodus, 3D-editor, blok plaatsen, focusmodus met merk en bronlink, vrij ontwerpen, terug naar Basis: geslaagd.
+- Praktijktest op LENOVO-021 (KDE, bewaren/terugzetten van eigen ontwerpen, offline, STL via PrusaSlicer) en centrale binary-cache-distributie: nog uitvoeren.
