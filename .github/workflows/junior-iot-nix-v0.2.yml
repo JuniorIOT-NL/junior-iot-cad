@@ -7,6 +7,9 @@ permissions:
   contents: read
 jobs:
   package:
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+      store_path: ${{ steps.output.outputs.store_path }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -20,13 +23,19 @@ jobs:
         run: |
           nix flake lock
           jq -e '.nodes.cadSource.locked.rev == "0c8428f7e4e3bfd94e474d63cdb2deaeff4060cc" and .nodes.nixpkgs.locked.rev == "1fbe61b5b2777efca71359c92e61e1a638760997"' flake.lock
-          git add flake.lock
+          git diff --exit-code -- flake.lock
           cat flake.lock
           nix flake show
       - name: Evaluate NixOS module
         run: nix build --print-build-logs .#checks.x86_64-linux.module
       - name: Build exact V0.2 Nix package
         run: nix build --print-build-logs .#junior-iot-cad
+      - name: Record exact package store path
+        id: output
+        run: |
+          path="$(readlink -f result)"
+          test "$path" = "/nix/store/jjg6il8s8axx5q9ggdgbwjw2y9xg40k7-junior-iot-cad-0.2"
+          echo "store_path=$path" >> "$GITHUB_OUTPUT"
       - name: Test package assets and HTTP
         run: |
           for f in index.html sw.js manifold.wasm assets/junior-iot/Junior-IOT-vierkant-760x760.png assets/junior-iot/Montserrat-Variable.ttf assets/theme/junior-iot-palette.css licenties/AGPL-3.0.txt licenties/OFL-Montserrat.txt; do
@@ -58,6 +67,30 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in {1..30}; do curl -fsS http://127.0.0.1:8080/ -o /dev/null && break; sleep 1; done
           node scripts/junior-iot-v02-browser-smoke.mjs
+      - name: Publish only the validated V0.2 package to the Junior IOT cache
+        id: publish
+        if: github.repository == 'JuniorIOT-NL/junior-iot-cad' && github.ref == 'refs/heads/junior-iot-v0.2-nix'
+        env:
+          CACHE_NAME: ${{ vars.CACHIX_CACHE_NAME }}
+          CACHE_PUBLIC_KEY: ${{ vars.CACHIX_PUBLIC_KEY }}
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CACHE_NAME" && -z "$CACHE_PUBLIC_KEY" && -z "$CACHIX_AUTH_TOKEN" ]]; then
+            echo "::notice::Cachix is not yet configured; tests passed, no package was published."
+            echo "published=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          : "${CACHE_NAME:?Set GitHub Actions variable CACHIX_CACHE_NAME}"
+          : "${CACHE_PUBLIC_KEY:?Set GitHub Actions variable CACHIX_PUBLIC_KEY from the verified cache dashboard}"
+          : "${CACHIX_AUTH_TOKEN:?Set the per-cache GitHub Actions secret CACHIX_AUTH_TOKEN}"
+          [[ "$CACHE_NAME" =~ ^[a-z0-9][a-z0-9-]*$ ]]
+          [[ "$CACHE_PUBLIC_KEY" == "$CACHE_NAME.cachix.org:"* ]]
+          # Use the Cachix CLI from the same pinned nixpkgs. No daemon
+          # hook: upload only the exact, tested runtime output after all checks.
+          nix run "github:NixOS/nixpkgs/1fbe61b5b2777efca71359c92e61e1a638760997#cachix" -- push "$CACHE_NAME" "$(readlink -f result)"
+          echo "published=true" >> "$GITHUB_OUTPUT"
+          echo "Published validated V0.2 output to https://$CACHE_NAME.cachix.org"
       - name: Keep build evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -68,3 +101,40 @@ jobs:
             junior-browser-evidence/
             ${{ runner.temp }}/cad-*.log
           if-no-files-found: warn
+
+  cache-download:
+    needs: package
+    if: needs.package.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CACHE_NAME: ${{ vars.CACHIX_CACHE_NAME }}
+      CACHE_PUBLIC_KEY: ${{ vars.CACHIX_PUBLIC_KEY }}
+      EXPECTED_PATH: ${{ needs.package.outputs.store_path }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Fetch signed package on a fresh machine, without building
+        run: |
+          set -euo pipefail
+          test ! -e "$EXPECTED_PATH"
+          cache="https://$CACHE_NAME.cachix.org"
+          base="$(basename "$EXPECTED_PATH")"
+          hash="${base%%-*}"
+          # Wait briefly for the cache's public narinfo to become available.
+          curl --retry 8 --retry-all-errors --retry-delay 3 -fsS "$cache/$hash.narinfo" -o "$RUNNER_TEMP/cad.narinfo"
+          grep -Fx "StorePath: $EXPECTED_PATH" "$RUNNER_TEMP/cad.narinfo"
+          grep -F "Sig: ${CACHE_PUBLIC_KEY%%:*}:" "$RUNNER_TEMP/cad.narinfo"
+          # No remote builders, no local jobs for the CAD derivation, normal signature verification.
+          nix build --no-write-lock-file --max-jobs 0 --option builders "" \
+            --option require-sigs true --option extra-substituters "$cache" \
+            --option extra-trusted-public-keys "$CACHE_PUBLIC_KEY" .#junior-iot-cad
+          test "$(readlink -f result)" = "$EXPECTED_PATH"
+          test -s result/manifold.wasm
+          test -s result/index.html
+          test -s result/licenties/SOURCE.txt
+          echo "OK: exact validated CAD package downloaded from $cache without compiling it."
