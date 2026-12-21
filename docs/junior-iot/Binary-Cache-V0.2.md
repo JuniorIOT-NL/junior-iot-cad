@@ -5,7 +5,7 @@
 ## 1. Eenmalige configuratie (beheerder)
 
 - Maak op [Cachix](https://app.cachix.org/) een **openbare** cache met een beschikbare naam, bij voorkeur `junior-iot-cad`. Kies managed signing (ondertekening beheerd door Cachix). Gebruik uitsluitend de gratis open-sourceoptie voor deze pilot; sluit geen betaald abonnement af zonder een afzonderlijk Junior IOT-besluit.
-- Controleer de naam en eigenaar in de dashboardpagina en kopieer de openbare signing key (het volledige `naam.cachix.org:...` formaat).
+- Controleer de naam en eigenaar in de dashboardpagina en kopieer de openbare signing key (het volledige sleutel-ID en de waarde, bijvoorbeeld `naam.cachix.org-1:...`).
 - Maak in de instellingen van die cache een token met lees- en schrijfrechten, alleen voor deze cache, met een beperkte geldigheidsduur.
 - Open [GitHub Actions secrets and variables](https://github.com/JuniorIOT-NL/junior-iot-cad/settings/secrets/actions). Voeg de **repository secret** `CACHIX_AUTH_TOKEN` toe met de waarde van het token. Deel het token nooit in een chat, commit, document, publieke issue of log.
 - Voeg in dezelfde GitHub-instellingen op het tabblad Variables twee repository variables toe: `CACHIX_CACHE_NAME` (de exacte cachenaam) en `CACHIX_PUBLIC_KEY` (de volledige geverifieerde openbare signing key). De openbare key is niet geheim.

@@ -85,7 +85,7 @@ jobs:
           : "${CACHE_PUBLIC_KEY:?Set GitHub Actions variable CACHIX_PUBLIC_KEY from the verified cache dashboard}"
           : "${CACHIX_AUTH_TOKEN:?Set the per-cache GitHub Actions secret CACHIX_AUTH_TOKEN}"
           [[ "$CACHE_NAME" =~ ^[a-z0-9][a-z0-9-]*$ ]]
-          [[ "$CACHE_PUBLIC_KEY" == "$CACHE_NAME.cachix.org:"* ]]
+          [[ "$CACHE_PUBLIC_KEY" == "$CACHE_NAME.cachix.org:"* || "$CACHE_PUBLIC_KEY" == "$CACHE_NAME.cachix.org-"*":"* ]]
           # Use the Cachix CLI from the same pinned nixpkgs. No daemon
           # hook: upload only the exact, tested runtime output after all checks.
           nix run "github:NixOS/nixpkgs/1fbe61b5b2777efca71359c92e61e1a638760997#cachix" -- push "$CACHE_NAME" "$(readlink -f result)"
