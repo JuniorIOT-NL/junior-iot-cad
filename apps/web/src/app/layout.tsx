@@ -18,6 +18,7 @@ import "./dashboardSelect.css";
 import "./focusMode.css";
 import "./fileBackups.css";
 import "./drawingDimensions.css";
+import "./juniorIot.css";
 import { DiagnoseStrip } from "@/components/DiagnoseStrip";
 import { HtmlSettingsRestore } from "@/components/HtmlSettingsRestore";
 import { PointerKind } from "@/components/PointerKind";
@@ -38,7 +39,7 @@ import { TOOLBAR_SIZE_BOOT_SCRIPT } from "@/lib/toolbarSize";
 import { VIEW_CUBE_POSITION_BOOT_SCRIPT } from "@/lib/viewCubePosition";
 
 const NAME = "Junior IOT CAD";
-const TITLE = "Junior IOT CAD V0.1 – 3D-ontwerpen voor iedereen";
+const TITLE = "Junior IOT CAD V0.2 – 3D-ontwerpen voor iedereen";
 const DESCRIPTION = "Educatieve 3D-CAD zonder account. Gebaseerd op Layerling en SketchForge-3D, met STL-export voor 3D-printen.";
 
 // Tells search engines what layerling is: a free web application, not an
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   applicationName: NAME,
-  other: { "junior-iot-source": process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() || "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.1" },
+  other: { "junior-iot-source": process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() || "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.2" },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [{ url: "/assets/junior-iot/Junior-IOT-vierkant-760x760.png", type: "image/png", sizes: "760x760" }],
@@ -92,7 +93,7 @@ export const viewport: Viewport = {
   // Titelzeile. Die Werte sind die der Werkzeugleiste, hell wie dunkel.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#FEC41D" },
-    { media: "(prefers-color-scheme: dark)", color: "#2b2116" },
+    { media: "(prefers-color-scheme: dark)", color: "#17191C" },
   ],
 };
 
@@ -106,10 +107,14 @@ export default function RootLayout({
     // Translate tools add classes such as translated-ltr to <html>; that must not end in a hydration error (#191).
     // The browser may translate into a language layerling does not speak (#681); the page's language is set first
     // thing, so it does not translate a language into itself, and names people gave stay out of it (translate="no").
-    <html lang="en" style={{ colorScheme: "light" }} suppressHydrationWarning>
+    <html lang="en" data-junior-iot="v02" data-theme="light" style={{ colorScheme: "light" }} suppressHydrationWarning>
       <head>
+        <link rel="stylesheet" href="/assets/theme/junior-iot-palette.css?v=0.2" />
+        <link rel="preload" href="/assets/junior-iot/Montserrat-Variable.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         {/* First of all: a browser that refuses its storage throws wherever a setting is read. */}
         <script dangerouslySetInnerHTML={{ __html: STORAGE_STAND_IN_SCRIPT }} />
+        {/* Fresh installs start in the bright Junior IOT theme; preserve existing preferences. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("layerling.theme")===null)localStorage.setItem("layerling.theme","light")}catch{}` }} />
         <script dangerouslySetInnerHTML={{ __html: LANGUAGE_BOOT_SCRIPT }} />
         {/* Before any of React's scripts: a page rearranged by Translate must not crash it (#186). */}
         <script dangerouslySetInnerHTML={{ __html: DOM_MUTATION_GUARD_SCRIPT }} />

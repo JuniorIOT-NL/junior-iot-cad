@@ -95,6 +95,8 @@ export function useWhatsNew(current: string) {
   const [view, setView] = useState<WhatsNewView | null>(null);
 
   useEffect(() => {
+    // The automatic upstream news card is not part of the Junior IOT classroom UI.
+    if (process.env.NEXT_PUBLIC_JUNIOR_UPSTREAM_NEWS !== "on") return;
     const seen = lastSeenVersion(readLastSeen(), hasStoredDesigns());
     if (seen === null) {
       rememberVersion(current);

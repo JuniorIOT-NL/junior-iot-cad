@@ -84,7 +84,6 @@ import {
 } from "@/lib/designFavorites";
 import { FavoriteDesignsSection, FavoriteStarMark, type FavoriteDesignCardItem } from "@/components/FavoriteDesignsSection";
 import { BackupStatusShield, BrowserBackupNote, DesignTabs, YourBackupCard, backupStatus, type DesignTab } from "@/components/DesignTabs";
-import { InstallAppHint } from "@/components/InstallAppHint";
 import { TabletHint } from "@/components/TabletHint";
 import { WhatsNewCard } from "@/components/WhatsNewCard";
 import { AnnouncementCard } from "@/components/AnnouncementCard";
@@ -6516,7 +6515,7 @@ function Dashboard({
             </aside>
           ) : null}
           {welcome.hidden === false && !simpleMode ? (
-            <DashboardWelcome open={(!hasProjects && !sharedTotal) || welcomeReopened} onHide={welcome.hide} />
+            <DashboardWelcome open={welcomeReopened} onHide={welcome.hide} />
           ) : null}
           {/* Order follows what someone actually does: start something new,
               pick up where they left off, open something that exists. The
@@ -6556,7 +6555,7 @@ function Dashboard({
           ) : null}
           {announcements.shown && !simpleMode ? <AnnouncementCard announcement={announcements.shown} reveal={announcements.reopened} onClose={announcements.close} /> : null}
           {whatsNew.view && !simpleMode ? <WhatsNewCard view={whatsNew.view} current={LYL_CREATED_WITH_VERSION} onClose={whatsNew.dismiss} /> : null}
-          {simpleMode ? null : <InstallAppHint />}
+          {/* PWA installation is optional via the browser menu, not a blocking start-page card. */}
           {simpleMode ? null : <TabletHint />}
           <DesignTabs tabs={designTabs} active={activeSection} onSelect={onSelectSection}>
             {activeSection === "shared" ? (

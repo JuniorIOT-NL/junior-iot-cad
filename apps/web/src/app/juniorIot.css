@@ -1,0 +1,265 @@
+/* Junior IOT Design System V1.0 – CAD V0.2. Original logo and locally bundled OFL font. */
+@font-face {
+  font-family: Montserrat;
+  src: url("/assets/junior-iot/Montserrat-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+html[data-junior-iot], html[data-junior-iot][data-theme] {
+  --junior-yellow: #FEC41D;
+  --junior-yellow-light: #FFCF3A;
+  --junior-blue: #44B1C6;
+  --junior-ink: #000000;
+  --junior-white: #FFFFFF;
+  --junior-focus: #176575;
+  --font-ui: Montserrat, Arial, sans-serif;
+  --background: #F5F7F8;
+  --foreground: #000000;
+  --subbar: #FFFFFF;
+  --panel: #FFFFFF;
+  --tile: #FFFFFF;
+  --tile-hover: #F1F7F8;
+  --border: #DCE2E4;
+  --border-strong: #ACB8BD;
+  --muted: #C0C9CD;
+  --muted-strong: #526168;
+  --primary: #176575;
+  --active-tab: #44B1C6;
+  --shadow: 0 2px 6px rgba(0,0,0,.07);
+  --toolbar-bg: #FFFFFF;
+  --toolbar-edge: #DCE2E4;
+  --toolbar-icon: #000000;
+  --toolbar-icon-disabled: #B5BFC4;
+  --toolbar-tile: #FFFFFF;
+  --toolbar-hover-bg: #E8F5F8;
+  --toolbar-hover-ring: #44B1C6;
+  --group-neutral: #8A9AA1;
+  --group-home: #44B1C6;
+  --group-clipboard: #44B1C6;
+  --group-history: #44B1C6;
+  --group-shapes: #FEC41D;
+  --group-combine: #FEC41D;
+  --group-modify: #FEC41D;
+  --group-arrange: #44B1C6;
+  --group-print: #44B1C6;
+  --group-manage: #44B1C6;
+  --group-sketch: #44B1C6;
+  --hover-accent-color: #176575;
+  --hover-accent-border-color: #FFFFFF;
+}
+html[data-junior-iot][data-theme="dark"] {
+  --junior-focus: #44B1C6;
+  --background: #17191C;
+  --foreground: #FFFFFF;
+  --subbar: #202427;
+  --panel: #202427;
+  --tile: #252B2F;
+  --tile-hover: #2C3B41;
+  --border: #39454B;
+  --border-strong: #596C74;
+  --muted: #5B6C73;
+  --muted-strong: #B5C5CB;
+  --primary: #44B1C6;
+  --active-tab: #FEC41D;
+  --toolbar-bg: #202427;
+  --toolbar-edge: #39454B;
+  --toolbar-icon: #FFFFFF;
+  --toolbar-icon-disabled: #6A7B82;
+  --toolbar-tile: #252B2F;
+  --toolbar-hover-bg: #2C3B41;
+  --toolbar-hover-ring: #44B1C6;
+  --group-neutral: #677A82;
+}
+html[data-junior-iot] body, html[data-junior-iot] .dashboard-topbar,
+html[data-junior-iot] .toolbar-title-row, html[data-junior-iot] .secondary-toolbar {
+  font-family: var(--font-ui);
+}
+html[data-junior-iot] body { font-weight: 500; }
+html[data-junior-iot] h1, html[data-junior-iot] h2, html[data-junior-iot] h3 {
+  font-weight: 700;
+}
+html[data-junior-iot][data-theme] .dashboard-topbar {
+  border-top: 4px solid var(--junior-yellow);
+  background: var(--panel);
+  border-bottom-color: var(--border);
+  color: var(--foreground);
+  box-shadow: none;
+  gap: 18px;
+}
+html[data-junior-iot][data-theme] .dashboard-brand,
+html[data-junior-iot][data-theme] .dashboard-brand-name,
+html[data-junior-iot][data-theme] .toolbar-brand-name {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  color: var(--foreground);
+}
+html[data-junior-iot][data-theme] .dashboard-brand-name { font-size: 21px; }
+html[data-junior-iot][data-theme] .toolbar-brand-name { font-size: 14px; white-space: nowrap; }
+html[data-junior-iot][data-theme] .dashboard-brand .dashboard-tagline,
+html[data-junior-iot][data-theme] .toolbar-brand-tagline {
+  color: var(--muted-strong);
+  font-weight: 500;
+}
+html[data-junior-iot][data-theme] .dashboard-search {
+  background: var(--background);
+  color: var(--muted-strong);
+  border-color: var(--border);
+  border-radius: 8px;
+}
+html[data-junior-iot][data-theme] .dashboard-search:focus-within {
+  border-color: var(--junior-focus);
+  box-shadow: 0 0 0 2px color-mix(in srgb,var(--junior-blue) 30%,transparent);
+}
+html[data-junior-iot][data-theme] .dashboard-main {
+  width: min(100%, 1500px);
+  margin: 0 auto;
+  padding: clamp(16px,2.4vw,36px);
+}
+html[data-junior-iot][data-theme] .dashboard-actions-band {
+  gap: 14px;
+  margin-bottom: 25px;
+}
+html[data-junior-iot][data-theme] .dashboard-action-tile {
+  min-height: 82px;
+  color: var(--foreground);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+html[data-junior-iot][data-theme] .dashboard-action-tile.create {
+  background: var(--junior-yellow);
+  border-color: var(--junior-yellow);
+  color: var(--junior-ink);
+  font-weight: 700;
+}
+html[data-junior-iot][data-theme] .dashboard-action-tile:hover,
+html[data-junior-iot][data-theme] .project-card:hover {
+  border-color: var(--junior-blue);
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+  transform: none;
+}
+html[data-junior-iot][data-theme] .dashboard-action-tile.create:hover {
+  background: var(--junior-yellow-light);
+}
+html[data-junior-iot][data-theme] .dashboard-action-tile.create .dashboard-action-icon {
+  color: var(--junior-ink);
+  background: rgba(255,255,255,.55);
+}
+html[data-junior-iot][data-theme] .dashboard-action-tile:not(.create) .dashboard-action-icon {
+  color: var(--junior-focus);
+  background: color-mix(in srgb, var(--junior-blue) 14%, transparent);
+}
+html[data-junior-iot][data-theme] .dashboard-action-tile span:last-of-type {
+  font-weight: 700;
+  font-size: 15px;
+}
+html[data-junior-iot][data-theme] .project-empty {
+  border-color: var(--border-strong);
+  background: var(--panel);
+  color: var(--muted-strong);
+  min-height: 180px;
+  border-radius: 12px;
+}
+html[data-junior-iot][data-theme] .project-empty strong { color: var(--foreground); }
+html[data-junior-iot][data-theme] .project-card { border-radius: 10px; }
+html[data-junior-iot][data-theme] .secondary-toolbar {
+  background: var(--toolbar-bg);
+  border-bottom-color: var(--toolbar-edge);
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+html[data-junior-iot][data-theme] .toolbar-title-row {
+  border-top: 3px solid var(--junior-yellow);
+  background: var(--toolbar-bg);
+}
+html[data-junior-iot][data-theme] .toolbar-mode-content,
+html[data-junior-iot][data-theme] .sketch-toolbar-ribbon {
+  background: var(--toolbar-bg);
+  color: var(--foreground);
+  border-color: var(--toolbar-edge);
+}
+html[data-junior-iot][data-theme] .toolbar-section-tools,
+html[data-junior-iot][data-theme] .toolbar-section .action-buttons {
+  border: 1px solid var(--toolbar-edge);
+  border-top: 3px solid var(--group-color);
+  background: var(--toolbar-tile);
+  border-radius: 8px;
+}
+html[data-junior-iot][data-theme] .toolbar-workspace-tabs button.active {
+  border-bottom-color: var(--junior-yellow);
+  color: var(--foreground);
+  background: color-mix(in srgb,var(--junior-yellow) 16%,var(--toolbar-bg));
+}
+html[data-junior-iot][data-theme] .toolbar-icon.active {
+  background: color-mix(in srgb,var(--junior-blue) 24%,var(--toolbar-tile));
+}
+html[data-junior-iot][data-theme] .theme-switch-button,
+html[data-junior-iot][data-theme] .language-switch button {
+  color: var(--foreground);
+}
+html[data-junior-iot][data-theme] .theme-switch-button:hover,
+html[data-junior-iot][data-theme] .theme-switch-button.active {
+  background: color-mix(in srgb,var(--junior-blue) 19%,var(--panel));
+}
+html[data-junior-iot][data-theme] .junior-mode-select {
+  flex: 0 0 auto;
+  max-width: 133px;
+  height: 31px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  border: 1px solid var(--junior-blue);
+  background: color-mix(in srgb,var(--junior-blue) 13%,var(--panel));
+  color: var(--foreground);
+  font: 600 12px var(--font-ui);
+  cursor: pointer;
+}
+html[data-junior-iot][data-theme] .junior-mode-select option {
+  background: var(--panel);
+  color: var(--foreground);
+}
+html[data-junior-iot][data-theme] :is(button,input,select,a,summary):focus-visible {
+  outline: 2px solid var(--junior-focus);
+  outline-offset: 3px;
+}
+html[data-junior-iot][data-theme] .dashboard-legal {
+  color: var(--muted-strong);
+  border-color: var(--border);
+  font-family: var(--font-ui);
+}
+html[data-junior-iot][data-theme] .dashboard-legal a { color: var(--junior-focus); }
+html[data-junior-iot][data-theme] .editor-legal { background: var(--panel); }
+html[data-junior-iot] .junior-footer { display:flex; flex-wrap:wrap; align-items:center; gap: 8px 18px; justify-content:space-between; }
+html[data-junior-iot] .junior-footer-menu { position:relative; flex:none; }
+html[data-junior-iot] .junior-footer-menu > summary { cursor:pointer; padding: 4px 8px; color:var(--junior-focus); font-weight:600; }
+html[data-junior-iot] .junior-footer-popover {
+  position:absolute; z-index:52; right:0; bottom:calc(100% + 8px);
+  width:min(340px,85vw); max-height:60vh; overflow:auto;
+  padding:16px; border:1px solid var(--border); border-radius:10px;
+  background:var(--panel); box-shadow:0 6px 24px rgba(0,0,0,.14);
+}
+html[data-junior-iot] .junior-footer-popover .dashboard-legal-group { flex-wrap: wrap; margin-bottom:12px; }
+html[data-junior-iot] .junior-footer-popover .dashboard-legal-group a { white-space:normal; overflow:visible; }
+html[data-junior-iot] .junior-footer-popover .dashboard-trademark { font-size:11px; }
+html[data-junior-iot] .junior-source-link { font-weight:600; white-space:nowrap; }
+/* Make basic-mode toolbar compact without overriding a user's explicit large/small setting. */
+html[data-junior-iot][data-simple-mode="on"]:not([data-toolbar-size], [data-simple-mode-enlarge="off"]) {
+  --toolbar-scale: 1;
+  --editor-toolbar-tools-height: 76px;
+  --editor-toolbar-height: 120px;
+}
+@media (max-width: 1440px) {
+  html[data-junior-iot] .toolbar-title-row-actions .theme-switch-label,
+  html[data-junior-iot] .toolbar-brand-tagline { display:none; }
+  html[data-junior-iot] .toolbar-title-row-actions { gap:5px; margin-right:6px; }
+  html[data-junior-iot] .toolbar-brand { padding-right:8px; gap:6px; }
+}
+@media (max-width: 1150px) {
+  html[data-junior-iot] .dashboard-topbar-actions .theme-switch-label { display:none; }
+  html[data-junior-iot] .toolbar-title-row-actions .junior-mode-select { max-width:104px; }
+}
+@media (max-width: 700px) {
+  html[data-junior-iot][data-theme] .dashboard-action-tile { min-height:66px; padding:10px; }
+  html[data-junior-iot] .junior-footer-credit { max-width:52vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+}

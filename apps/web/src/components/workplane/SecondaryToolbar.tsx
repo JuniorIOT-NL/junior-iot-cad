@@ -1886,9 +1886,9 @@ export function SecondaryToolbar({
         {/* The brand, in the same corner as on the start page. Not a link:
             leaving the editor is not something to trigger by accident. */}
         <div className="toolbar-brand">
-          <img src={brandLogoSrc} alt="Layerling" />
+          <img src={brandLogoSrc} alt="" />
           <span className="toolbar-brand-text">
-            <span className="toolbar-brand-name">layerling<span className="brand-tld">.com</span></span>
+            <span className="toolbar-brand-name">Junior IOT CAD</span>
             <span className="toolbar-brand-tagline">{t("brand.tagline")}</span>
           </span>
         </div>

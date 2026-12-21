@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { APP_THEME_OPTIONS, setAppTheme, type AppThemePreference } from "@/lib/appTheme";
 import { t, type MessageKey } from "@/lib/i18n";
 import { useAppTheme } from "@/lib/useAppTheme";
+import { useSimpleMode } from "@/lib/useSimpleMode";
+import { setSimpleMode, isSimpleModeFixed } from "@/lib/simpleMode";
+import { useLanguage } from "@/lib/useLanguage";
 import { escapeWasHandled, markEscapeHandled } from "@/lib/escapeHandled";
 import { newerModalHoldsKeys, openModalDialogs } from "@/lib/editorKeyTargets";
 import { moveMenuFocus } from "@/lib/menuKeys";
@@ -27,6 +30,9 @@ const THEME_SHORT_KEYS: Record<AppThemePreference, MessageKey> = {
 
 export function ThemeSwitch() {
   const theme = useAppTheme();
+  const simpleMode = useSimpleMode();
+  const language = useLanguage();
+  const dutch = language === "nl";
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -59,6 +65,13 @@ export function ThemeSwitch() {
   }, [isOpen]);
 
   return (
+    <>
+      {!isSimpleModeFixed() ? (
+        <select className="junior-mode-select" aria-label={dutch ? "Ontwerpmodus" : "Design mode"} title={dutch ? "Kies basisgereedschap of vrij ontwerpen" : "Choose basic tools or free design"} value={simpleMode ? "basic" : "free"} onChange={(event) => setSimpleMode(event.currentTarget.value === "basic")}>
+          <option value="basic">{dutch ? "Basis" : "Basic"}</option>
+          <option value="free">{dutch ? "Vrij ontwerpen" : "Free design"}</option>
+        </select>
+      ) : null}
     <div className="theme-switch" ref={containerRef} onKeyDown={(event) => { if (isOpen) moveMenuFocus(menuRef.current, event); }}>
       <button
         ref={buttonRef}
@@ -98,5 +111,6 @@ export function ThemeSwitch() {
         </div>
       )}
     </div>
+    </>
   );
 }

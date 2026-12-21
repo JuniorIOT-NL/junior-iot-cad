@@ -78,6 +78,8 @@ export const SIMPLE_MODE_BOOT_SCRIPT = `try {
     url.searchParams.delete(parameter);
     history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
+  // Junior IOT: begin in simple mode unless the learner or profile explicitly chose otherwise.
+  if (!base && localStorage.getItem(key) === null) localStorage.setItem(key, "on");
   if (base ? base === "simple" : localStorage.getItem(key) === "on") document.documentElement.dataset.simpleMode = "on";
 } catch {}`;
 

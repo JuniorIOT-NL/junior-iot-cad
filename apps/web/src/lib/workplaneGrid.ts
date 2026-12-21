@@ -142,17 +142,17 @@ function baseWorkplaneGridPalette(theme: ResolvedAppTheme, configuredColor: stri
   }
   if (theme === "dark") {
     return {
-      minor: { color: "#6b5a2a", opacity: 0.5 },
-      major: { color: "#8f7526", opacity: 0.72 },
-      axis: { color: "#c9a23c", opacity: 0.92 },
-      border: { color: "#b08f2f", opacity: 0.88 },
+      minor: { color: "#526E76", opacity: 0.5 },
+      major: { color: "#44B1C6", opacity: 0.72 },
+      axis: { color: "#FEC41D", opacity: 0.92 },
+      border: { color: "#44B1C6", opacity: 0.88 },
     };
   }
   return {
-    minor: { color: "#e0c377", opacity: 0.55 },
-    major: { color: "#c08a12", opacity: 0.7 },
-    axis: { color: "#9c720c", opacity: 0.88 },
-    border: { color: "#b8830f", opacity: 0.9 },
+    minor: { color: "#B7DCE4", opacity: 0.55 },
+    major: { color: "#44B1C6", opacity: 0.7 },
+    axis: { color: "#176575", opacity: 0.88 },
+    border: { color: "#44B1C6", opacity: 0.9 },
   };
 }
 
@@ -184,13 +184,13 @@ export function workplaneThemePalette(
   }
   return theme === "dark"
     ? {
-        sceneBackground: "#141210",
-        surface: { color: "#332b16", opacity: 0.9 },
+        sceneBackground: "#17191C",
+        surface: { color: "#263238", opacity: 0.9 },
         grid: workplaneGridPalette("dark", configuredGridColor, "default", configuredMajorColor),
       }
     : {
-        sceneBackground: configuredBackground,
-        surface: { color: configuredSurface, opacity: 0.68 },
+        sceneBackground: configuredBackground.toLowerCase() === DEFAULT_WORKPLANE_BACKGROUND ? "#F5F7F8" : configuredBackground,
+        surface: { color: configuredSurface.toLowerCase() === DEFAULT_WORKPLANE_SURFACE_COLOR ? "#FFFFFF" : configuredSurface, opacity: 0.68 },
         grid: workplaneGridPalette("light", configuredGridColor, "default", configuredMajorColor),
       };
 }

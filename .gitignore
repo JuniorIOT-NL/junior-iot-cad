@@ -125,3 +125,6 @@ apps/web/public/veiledning/
 
 # Built Romanian user guide.
 apps/web/public/ghid/
+
+# Junior IOT generated presentation palette
+/apps/web/public/assets/theme/junior-iot-palette.css

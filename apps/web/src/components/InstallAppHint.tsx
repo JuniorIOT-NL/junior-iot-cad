@@ -137,13 +137,13 @@ export function InstallAppHint({ variant = "dashboard" }: { variant?: "dashboard
   };
 
   return (
-    <section className={variant === "editor" ? "install-app-hint install-app-hint-floating" : "install-app-hint"} aria-label={t("installHint.title")}>
+    <section className={variant === "editor" ? "install-app-hint install-app-hint-floating" : "install-app-hint"} aria-label={t("installHint.title").replace(/layerling/gi, "Junior IOT CAD")}>
       <span className="install-app-hint-icon" aria-hidden="true">
         <Download size={24} strokeWidth={2.4} />
       </span>
       <div className="install-app-hint-text">
         <strong>{t("installHint.title")}</strong>
-        <span>{t("installHint.body")} {prompt ? null : t(fallbackKey)}</span>
+        <span>{t("installHint.body").replace(/layerling/gi, "Junior IOT CAD")} {prompt ? null : t(fallbackKey).replace(/layerling/gi, "Junior IOT CAD")}</span>
       </div>
       <div className="install-app-hint-actions">
         {prompt ? (

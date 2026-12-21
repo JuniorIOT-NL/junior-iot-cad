@@ -1,5 +1,7 @@
 # Junior IOT CAD
 
+**V0.2 – Junior IOT huisstijl** · [Ontwikkelnotities en testplan](docs/junior-iot/V0.2.md). V0.1 blijft afzonderlijk bewaard in `junior-iot-v0.1`.
+
 <img src="apps/web/public/assets/junior-iot/Junior-IOT-vierkant-760x760.png" alt="Junior IOT" width="100">
 
 Onafhankelijke open-source onderwijsfork van [Layerling](https://github.com/henmedia/layerling), dat is gebaseerd op SketchForge-3D. V0.1 is in technische validatie. De oorspronkelijke 3D-kern is behouden; de volledige Junior IOT-interface volgt in V0.2. Zie [versiedocumentatie](docs/junior-iot/V0.1.md) en [licenties](LICENSE).

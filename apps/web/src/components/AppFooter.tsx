@@ -9,7 +9,6 @@ import { useSimpleMode } from "@/lib/useSimpleMode";
 import { SOURCE_CODE_URL, releaseNotesUrl, runsOnThisComputer, type AppUpdateInfo } from "@/lib/appUpdate";
 import { useAppUpdate } from "@/lib/useAppUpdate";
 import { SHOW_WHATS_NEW_EVENT } from "@/lib/useWhatsNew";
-import { InstallAppHint } from "@/components/InstallAppHint";
 import { TabletHint } from "@/components/TabletHint";
 import { PenHoverTips } from "@/components/PenHoverTips";
 import { SupportNudge } from "@/components/SupportNudge";
@@ -20,7 +19,7 @@ export { SOURCE_CODE_URL };
 // The exact corresponding source is supplied by the release build. Do not hide
 // this link in simple mode: AGPL section 13 applies to all network users.
 const JUNIOR_SOURCE_URL = process.env.NEXT_PUBLIC_JUNIOR_SOURCE_URL?.trim() ||
-  "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.1";
+  "https://github.com/JuniorIOT-NL/junior-iot-cad/tree/junior-iot-v0.2";
 
 /** Der Verweis in der Fußzeile zeigt auf die Anleitung in der gewählten Sprache. */
 function readmeUrl(language: Language) {
@@ -138,21 +137,26 @@ export function AppFooter({
   // The footer is all links out of the program: the project, the forum, the release notes, the support page (#695).
   if (simpleMode) return (
     <footer className={variant === "editor" ? "dashboard-legal editor-legal" : "dashboard-legal"}>
-      <span>Junior IOT CAD V0.1 · Layerling / SketchForge-3D</span>
+      <span>Junior IOT CAD V0.2 · Layerling / SketchForge-3D</span>
       <a href={JUNIOR_SOURCE_URL} target="_blank" rel="noreferrer">Broncode (AGPL-3.0)</a>
     </footer>
   );
 
   return (
     <>
-    {variant === "editor" ? <InstallAppHint variant="editor" /> : null}
+    {/* Install via the browser menu; avoid an overlay in the modelling area. */}
     {variant === "editor" ? <TabletHint variant="editor" /> : null}
     {variant === "editor" && showHoverHints !== false ? <PenHoverTips skip={hoverHintsSkip} /> : null}
-    {sponsor && supportCardEnabled(SUPPORT_SETTINGS) ? <SupportNudge href={sponsor.href} /> : null}
-    <footer className={variant === "editor" ? "dashboard-legal editor-legal" : "dashboard-legal"}>
+    {sponsor && SUPPORT_SETTINGS.url && supportCardEnabled(SUPPORT_SETTINGS) ? <SupportNudge href={sponsor.href} /> : null}
+    <footer className={variant === "editor" ? "dashboard-legal editor-legal junior-footer" : "dashboard-legal junior-footer"}>
+      <span className="junior-footer-credit">Junior IOT CAD V0.2 · Layerling / SketchForge-3D</span>
+      <a className="junior-source-link" href={JUNIOR_SOURCE_URL} target="_blank" rel="noreferrer">Broncode (AGPL-3.0)</a>
+      <details className="junior-footer-menu">
+        <summary>{language === "nl" ? "Help en informatie" : "Help & information"}</summary>
+        <div className="junior-footer-popover">
       <div className="dashboard-legal-group">
         {joinWithDots([
-          sponsor ? (
+          sponsor && SUPPORT_SETTINGS.url ? (
             <a
               className="dashboard-legal-sponsor"
               href={sponsor.href}
@@ -233,8 +237,7 @@ export function AppFooter({
       </div>
       <div className="dashboard-legal-group">
         {joinWithDots([
-          <span key="junior-version">Junior IOT CAD V0.1</span>,
-          <a href={JUNIOR_SOURCE_URL} target="_blank" rel="noreferrer" key="junior-source">Broncode (AGPL-3.0)</a>,
+          <span key="upstream-version">Layerling {version}</span>,
           <a href={readmeUrl(language)} target="_blank" rel="noreferrer" key="readme" title={t("dashboard.projectOnGitHub")}>
             GitHub
           </a>,
@@ -282,6 +285,8 @@ export function AppFooter({
           ])}
         </p>
       ) : null}
+        </div>
+      </details>
     </footer>
     </>
   );

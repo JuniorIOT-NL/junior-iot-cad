@@ -12,7 +12,7 @@ import {
 const CLOSED_KEY = "layerling.announcementsClosed";
 
 /** NEXT_PUBLIC_ANNOUNCEMENTS=off: whoever runs an installation can keep the announcements away. */
-const SWITCHED_OFF = process.env.NEXT_PUBLIC_ANNOUNCEMENTS?.trim().toLowerCase() === "off";
+const SWITCHED_OFF = process.env.NEXT_PUBLIC_ANNOUNCEMENTS?.trim().toLowerCase() !== "on";
 
 function readClosed(): string[] {
   try {
