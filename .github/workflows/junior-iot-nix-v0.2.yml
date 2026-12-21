@@ -1,0 +1,70 @@
+name: Junior IOT CAD V0.2 – NixOS test
+on:
+  push:
+    branches: [junior-iot-v0.2-nix]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+      - name: Lock Nixpkgs and evaluate flake
+        run: |
+          nix flake lock
+          jq -e '.nodes.cadSource.locked.rev == "0c8428f7e4e3bfd94e474d63cdb2deaeff4060cc" and .nodes.nixpkgs.locked.rev == "1fbe61b5b2777efca71359c92e61e1a638760997"' flake.lock
+          git add flake.lock
+          cat flake.lock
+          nix flake show
+      - name: Evaluate NixOS module
+        run: nix build --print-build-logs .#checks.x86_64-linux.module
+      - name: Build exact V0.2 Nix package
+        run: nix build --print-build-logs .#junior-iot-cad
+      - name: Test package assets and HTTP
+        run: |
+          for f in index.html sw.js manifold.wasm assets/junior-iot/Junior-IOT-vierkant-760x760.png assets/junior-iot/Montserrat-Variable.ttf assets/theme/junior-iot-palette.css licenties/AGPL-3.0.txt licenties/OFL-Montserrat.txt; do
+            test -s "result/$f"
+          done
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory result > "$RUNNER_TEMP/cad-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8080/ -o "$RUNNER_TEMP/index.html" && break; sleep 1; done
+          grep -Fq 'Junior IOT CAD' "$RUNNER_TEMP/index.html"
+          curl -fsS http://127.0.0.1:8080/licenties/SOURCE.txt | grep -Fq 0c8428f7e4e3bfd94e474d63cdb2deaeff4060cc
+          curl -fsSI http://127.0.0.1:8080/manifold.wasm | grep -i 'Content-type: application/wasm'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test browser using the actual package
+        env:
+          JUNIOR_PLAYWRIGHT_PATH: ${{ runner.temp }}/junior-browser/node_modules/playwright/index.mjs
+          JUNIOR_EXPECTED_SOURCE: https://github.com/JuniorIOT-NL/junior-iot-cad/tree/0c8428f7e4e3bfd94e474d63cdb2deaeff4060cc
+        run: |
+          npm install --prefix "$RUNNER_TEMP/junior-browser" --no-save --ignore-scripts playwright@1.56.1
+          if command -v google-chrome >/dev/null; then
+            export JUNIOR_BROWSER_EXECUTABLE="$(command -v google-chrome)"
+          else
+            node "$RUNNER_TEMP/junior-browser/node_modules/playwright/cli.js" install --with-deps chromium
+          fi
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory result > "$RUNNER_TEMP/cad-browser-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8080/ -o /dev/null && break; sleep 1; done
+          node scripts/junior-iot-v02-browser-smoke.mjs
+      - name: Keep build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nix-v0.2-evidence
+          path: |
+            flake.lock
+            junior-browser-evidence/
+            ${{ runner.temp }}/cad-*.log
+          if-no-files-found: warn
